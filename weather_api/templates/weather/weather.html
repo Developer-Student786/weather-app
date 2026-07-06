@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> 🌤️ Weather App </title>
+  <style>
+      body { font-family: Arial; text-align:center; margin-top: 50px:;}
+      input, button { padding: 10px; font-size: 16px;}
+      .weather-box { margin-top: 30px; padding: 20px; border: 1px solid #ccc; display: inline-block;}
+  </style>
+  
+</head>
+<body>
+   <h1>🌤️ Weather App</h1>
+   <form method="GET">
+    <select name="city_dropdown" id="citySelect" onchange="document.getElementById('cityInput').value = this.value;">
+     <option value="">-- Select City --</option>   
+        {% for city in cities %}
+            <option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>
+                {{ city }}
+            </option>
+        {% endfor %}
+    </select>
+    <input type ="text" name = "city" id = "cityInput" placeholder="Or type city name..." value="{{selected_city}}">
+    <button type = "submit" style="background-color: green; color:white;padding: 10px 20px; border: none; border-radius:5px;">Get Weather</button>
+   </form>
+   
+   {% if weather %}
+   <div class = "weather-box">
+    <h2>{{ weather.city}}</h2>
+    <p>🌡️ Temperature: {{ weather.temperature }}°C</p>
+    <p>☁️ {{ weather.description }}</p>
+    <p>🕒 Last Updated: {{ weather.last_updated }}</p>
+  </div>
+  {% elif error %}
+  <p style="coler:red;">{{ error }}</p>
+  {% endif %}
+  <script>
+     document.addEventListener('DOMContentLoaded', function() {
+            var select = document.getElementById('citySelect');
+            var input = document.getElementById('cityInput');
+            if (select.value) {
+                input.value = select.value;
+            }
+        });
+  </script>
+</body>
+</html>
